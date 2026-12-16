@@ -12,9 +12,23 @@ import SettingsSheet from './src/components/SettingsSheet'
 import { colors } from './src/theme'
 import { monthKey } from './src/utils/dates'
 import { setCurrency, currencySymbol } from './src/utils/format'
+import AuthScreen from './src/components/AuthScreen'
+import { auth } from './src/auth/auth'
 
 export default function App() {
-  const { transactions, addTransaction } = useTransactions()
+  const [session, setSession] = useState(undefined) // undefined: loading
+
+  useEffect(() => {
+    auth.getSession().then(setSession).catch(() => setSession(null))
+  }, [])
+
+  if (session === undefined) return null
+  if (!session) return <AuthScreen onAuthed={setSession} />
+  return <Ledger session={session} onSignOut={() => { auth.signOut(); setSession(null) }} />
+}
+
+function Ledger({ session, onSignOut }) {
+  const { transactions, addTransaction } = useTransactions(session.userId)
   const [month, setMonth] = useState(() => monthKey(new Date()))
   const [sheetOpen, setSheetOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
