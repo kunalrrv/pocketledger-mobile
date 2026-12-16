@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "PocketLedger",
+    "slug": "pocketledger",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#020617",
+    "scheme": "pocketledger",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kunalvaidya.pocketledger"
+    },
+    "android": {
+      "package": "com.kunalvaidya.pocketledger",
+      "softwareKeyboardLayoutMode": "pan"
+    }
+  }
+}
